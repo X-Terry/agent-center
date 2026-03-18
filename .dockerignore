@@ -1,0 +1,25 @@
+# ── 根目录忽略 ──────────────────────────────────
+.git
+.gitignore
+README.md
+docs/
+prototype/
+*.md
+
+# ── 前端忽略 ────────────────────────────────────
+ui/node_modules
+ui/dist
+ui/.env*
+
+# ── 后端忽略 ────────────────────────────────────
+server/node_modules
+server/dist
+server/.env*
+server/uploads/
+server/coverage/
+server/test/
+
+# ── Docker 自身 ─────────────────────────────────
+Dockerfile
+docker-compose.yml
+.dockerignore

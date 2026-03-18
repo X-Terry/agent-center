@@ -1,0 +1,15 @@
+{
+    "name": "agent-center",
+    "version": "0.1.0",
+    "private": true,
+    "description": "AI Agent 智能体构建与交互平台",
+    "scripts": {
+        "dev:ui": "cd ui && npm run dev",
+        "dev:server": "cd server && npm run start:dev",
+        "build:ui": "cd ui && npm run build",
+        "build:server": "cd server && npm run build"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}

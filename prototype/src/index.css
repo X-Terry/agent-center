@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ai-blue: #00D1FF;
+  --color-ai-red: #FF2E63;
+  --color-ai-dark: #0A0F1E;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-white overflow-hidden;
+    background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+    background-attachment: fixed;
+  }
+}
+
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(circle at top left, #1e293b, #020617);
+}
+
+.blob {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: linear-gradient(135deg, var(--color-ai-blue) 0%, var(--color-ai-red) 100%);
+  filter: blur(100px);
+  border-radius: 50%;
+  opacity: 0.25;
+  animation: move 30s infinite alternate ease-in-out;
+}
+
+.blob-1 { top: -20%; left: -10%; animation-delay: 0s; }
+.blob-2 { bottom: -20%; right: -10%; animation-delay: -7s; background: linear-gradient(135deg, #8B5CF6 0%, #00D1FF 100%); }
+.blob-3 { top: 30%; left: 20%; animation-delay: -15s; background: linear-gradient(135deg, #FF2E63 0%, #F59E0B 100%); width: 600px; height: 600px; opacity: 0.2; }
+
+@keyframes move {
+  from { transform: translate(0, 0) rotate(0deg) scale(1); }
+  to { transform: translate(100px, 100px) rotate(360deg) scale(1.2); }
+}
+
+.glass-panel {
+  @apply bg-white/[0.03] backdrop-blur-[32px] border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.glass-card {
+  @apply bg-white/[0.02] backdrop-blur-[20px] border border-white/[0.05] hover:border-white/[0.15] transition-all duration-500;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-card:hover {
+  @apply bg-white/[0.05] shadow-[0_8px_32px_0_rgba(0,0,0,0.4)];
+  transform: translateY(-2px);
+}
+
+.ai-gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00D1FF] to-[#FF2E63];
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* ===== 莫兰迪液态设计令牌 ===== */
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* 莫兰迪主色 —— 低饱和、灰雾感 */
+    --color-morandi-mauve:   #b8a4b8;   /* 藕紫 */
+    --color-morandi-sage:    #96a89c;   /* 鼠尾草绿 */
+    --color-morandi-camel:   #c4a882;   /* 驼色 */
+    --color-morandi-mist:    #a8b4c0;   /* 雾蓝 */
+    --color-morandi-rose:    #c4a4a4;   /* 雾玫瑰 */
+    --color-morandi-clay:    #d4b8a0;   /* 陶土 */
+
+    /* 液态高光 —— 带雾气感的渐变起止色 */
+    --color-liquid-start:    #c8b8d8;
+    --color-liquid-end:      #a8c4c4;
+
+    /* 兼容旧代码变量 */
+    --color-ai-blue:    #8ab4c8;
+    --color-ai-red:     #c4908c;
+    --color-ai-dark:    #1e1e2e;
+    --color-ai-purple:  #9e8ab8;
+    --color-ai-amber:   #c4a87c;
+    --color-ai-emerald: #88b4a0;
+}
+
+/* ===== 基础样式 ===== */
+@layer base {
+    body {
+        @apply font-sans antialiased overflow-hidden;
+        color: rgba(255,255,255,0.90);
+        /* 莫兰迪液态底色：深灰蓝紫，不再纯黑 */
+        background: linear-gradient(145deg, #1a1828 0%, #1e1e2c 40%, #1c2030 100%);
+        background-attachment: fixed;
+    }
+}
+
+/* ===== 液态动效背景（莫兰迪配色） ===== */
+.liquid-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    /* 基底：深灰蓝紫 —— 比纯黑亮 30% */
+    background: linear-gradient(145deg, #1a1828 0%, #1c2030 60%, #1e1a2c 100%);
+}
+
+/* blob 莫兰迪液态光斑 */
+.blob {
+    position: absolute;
+    width: 750px;
+    height: 750px;
+    border-radius: 50%;
+    filter: blur(130px);        /* 更柔和的扩散 */
+    opacity: 0.45;              /* 比之前 0.25 更可见，但颜色低饱和不刺眼 */
+    animation: move 35s infinite alternate ease-in-out;
+}
+
+/* blob-1：藕紫 → 雾蓝 */
+.blob-1 {
+    top: -15%;
+    left: -8%;
+    background: radial-gradient(ellipse at center, #c8bcd8 0%, #8090b0 100%);
+    animation-delay: 0s;
+}
+
+/* blob-2：鼠尾草绿 → 雾玫瑰 */
+.blob-2 {
+    bottom: -15%;
+    right: -8%;
+    background: radial-gradient(ellipse at center, #90b4a8 0%, #b89ca8 100%);
+    animation-delay: -8s;
+    width: 700px;
+    height: 700px;
+}
+
+/* blob-3：驼色 → 薰衣草 —— 较小，居中点缀 */
+.blob-3 {
+    top: 25%;
+    left: 25%;
+    background: radial-gradient(ellipse at center, #c4b49c 0%, #a89cbc 100%);
+    animation-delay: -16s;
+    width: 500px;
+    height: 500px;
+    opacity: 0.35;
+}
+
+@keyframes move {
+    from { transform: translate(0, 0) rotate(0deg) scale(1); }
+    to   { transform: translate(80px, 80px) rotate(360deg) scale(1.15); }
+}
+
+/* ===== 毛玻璃面板（更亮、更有质感）===== */
+.glass-panel {
+    backdrop-filter: blur(28px) saturate(140%);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.04) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+.glass-card {
+    backdrop-filter: blur(20px) saturate(130%);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.35s ease;
+}
+
+.glass-card:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    border-color: rgba(200, 188, 216, 0.28); /* 藕紫高光 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(200,188,216,0.15);
+    transform: translateY(-2px);
+}
+
+/* ===== 莫兰迪渐变文字 ===== */
+.ai-gradient-text {
+    background: linear-gradient(90deg, #b8d0e0 0%, #c8b4d4 50%, #b8c8a8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== 液态按钮 ===== */
+.btn-liquid {
+    background: linear-gradient(135deg, #9e8ab8 0%, #8ab4c8 100%);
+    box-shadow: 0 4px 18px rgba(158, 138, 184, 0.38);
+    transition: all 0.25s ease;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+}
+.btn-liquid:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 6px 24px rgba(158, 138, 184, 0.5);
+    transform: translateY(-1px);
+}
+
+/* ===== 自定义滚动条（莫兰迪色） ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+::-webkit-scrollbar-thumb {
+    background: rgba(200, 188, 216, 0.25);  /* 藕紫 */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(200, 188, 216, 0.45); }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(200, 188, 216, 0.18);
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(200, 188, 216, 0.35);
+}
+
+/* ===== 浅色主题（莫兰迪奶白风） ===== */
+[data-theme="light"] body {
+    color: rgba(40, 34, 60, 0.90);
+    background: linear-gradient(145deg, #f0ecf5 0%, #e8eaf0 50%, #ede8f2 100%);
+}
+
+[data-theme="light"] .liquid-bg {
+    background: linear-gradient(145deg, #ede8f5 0%, #e4e8f0 60%, #ebe4f5 100%);
+}
+
+/* 浅色 blob：低饱和、更淡 */
+[data-theme="light"] .blob-1 {
+    background: radial-gradient(ellipse at center, rgba(176,160,210,0.45) 0%, rgba(160,180,220,0.2) 100%);
+    opacity: 0.55;
+}
+[data-theme="light"] .blob-2 {
+    background: radial-gradient(ellipse at center, rgba(160,200,190,0.40) 0%, rgba(190,170,200,0.2) 100%);
+    opacity: 0.50;
+}
+[data-theme="light"] .blob-3 {
+    background: radial-gradient(ellipse at center, rgba(200,185,160,0.35) 0%, rgba(175,165,200,0.2) 100%);
+    opacity: 0.40;
+}
+
+/* 浅色 glass */
+[data-theme="light"] .glass-panel {
+    backdrop-filter: blur(28px) saturate(130%);
+    background: rgba(244, 240, 250, 0.97) !important;
+    border: 1px solid rgba(155,130,185,0.18) !important;
+    box-shadow: 0 8px 32px rgba(120,100,160,0.12), inset 0 1px 0 rgba(255,255,255,0.85);
+}
+
+[data-theme="light"] .glass-card {
+    backdrop-filter: blur(20px) saturate(120%);
+    background: rgba(240, 235, 248, 0.92) !important;
+    border: 1px solid rgba(155,130,185,0.14) !important;
+    box-shadow: 0 4px 20px rgba(120,100,160,0.10);
+}
+[data-theme="light"] .glass-card:hover {
+    background: rgba(246, 242, 252, 0.97) !important;
+    border-color: rgba(158,138,184,0.30) !important;
+    box-shadow: 0 8px 32px rgba(120,100,160,0.18), 0 0 0 1px rgba(158,138,184,0.15);
+}
+
+/* 浅色文字和滚动条 */
+[data-theme="light"] ::-webkit-scrollbar-track { background: rgba(0,0,0,0.04); }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(158,138,184,0.30); }
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(158,138,184,0.50); }
+
+/* ── 浅色主题：覆盖 Tailwind 白色文字工具类 ── */
+/* text-white 系列 */
+[data-theme="light"] .text-white         { color: rgba(40, 34, 60, 0.92) !important; }
+[data-theme="light"] .text-white\/90     { color: rgba(40, 34, 60, 0.82) !important; }
+[data-theme="light"] .text-white\/80     { color: rgba(40, 34, 60, 0.72) !important; }
+[data-theme="light"] .text-white\/70     { color: rgba(40, 34, 60, 0.62) !important; }
+[data-theme="light"] .text-white\/60     { color: rgba(40, 34, 60, 0.55) !important; }
+[data-theme="light"] .text-white\/50     { color: rgba(40, 34, 60, 0.45) !important; }
+[data-theme="light"] .text-white\/40     { color: rgba(40, 34, 60, 0.38) !important; }
+[data-theme="light"] .text-white\/30     { color: rgba(40, 34, 60, 0.28) !important; }
+[data-theme="light"] .text-white\/20     { color: rgba(40, 34, 60, 0.18) !important; }
+[data-theme="light"] .text-white\/10     { color: rgba(40, 34, 60, 0.10) !important; }
+
+/* border-white 系列 */
+[data-theme="light"] .border-white\/10   { border-color: rgba(100, 80, 140, 0.14) !important; }
+[data-theme="light"] .border-white\/15   { border-color: rgba(100, 80, 140, 0.16) !important; }
+[data-theme="light"] .border-white\/8    { border-color: rgba(100, 80, 140, 0.10) !important; }
+[data-theme="light"] .border-white\/5    { border-color: rgba(100, 80, 140, 0.08) !important; }
+
+/* bg-white 系列（面板、卡片内部背景） */
+[data-theme="light"] .bg-white\/5        { background-color: rgba(100, 80, 140, 0.06) !important; }
+[data-theme="light"] .bg-white\/10       { background-color: rgba(100, 80, 140, 0.10) !important; }
+[data-theme="light"] .bg-white\/\[0\.03\] { background-color: rgba(100, 80, 140, 0.05) !important; }
+[data-theme="light"] .bg-white\/\[0\.02\] { background-color: rgba(100, 80, 140, 0.04) !important; }
+
+/* 侧边栏/顶栏专属 */
+[data-theme="light"] .border-b.border-white\/10 { border-color: rgba(100, 80, 140, 0.14) !important; }
+[data-theme="light"] .border-t.border-white\/10 { border-color: rgba(100, 80, 140, 0.14) !important; }
+
+/* hover:text-white → 深色模式悬停 */
+[data-theme="light"] .hover\:text-white:hover { color: rgba(40, 34, 60, 0.95) !important; }
+
+/* 输入框 placeholder */
+[data-theme="light"] input::placeholder,
+[data-theme="light"] textarea::placeholder { color: rgba(40, 34, 60, 0.30) !important; }
+
+/* 输入框文字 */
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+    color: rgba(40, 34, 60, 0.90) !important;
+}
+
+/* ── 浅色：修正下拉面板/tooltip/弹窗深色背景 ── */
+/* sidebar tooltip (bg-black/80) */
+[data-theme="light"] .bg-black\/80 {
+    background: rgba(255,255,255,0.92) !important;
+    color: rgba(40,34,60,0.88) !important;
+    border: 1px solid rgba(130,100,170,0.18);
+    box-shadow: 0 4px 16px rgba(100,80,140,0.12);
+}
+
+/* UserMenu 弹窗内顶部信息区 (bg-white/5) */
+[data-theme="light"] .bg-white\/5 {
+    background-color: rgba(100,80,140,0.06) !important;
+}
+
+/* fixed 弹窗：glass-panel 已覆盖，追加固定颜色的弹窗容器 */
+[data-theme="light"] .fixed.bottom-20 {
+    background: rgba(244,240,250,0.95) !important;
+    border-color: rgba(150,120,190,0.20) !important;
+    box-shadow: 0 12px 40px rgba(100,80,150,0.15) !important;
+}
+
+/* 下拉分隔线 */
+[data-theme="light"] .bg-white\/10 {
+    background-color: rgba(100,80,140,0.10) !important;
+}
+
+/* ── HighlightTextarea 浅色主题 ── */
+[data-theme="light"] {
+    --ht-bg: rgba(235, 230, 245, 0.80);
+    --ht-text: rgba(40, 34, 60, 0.90);
+    --ht-placeholder: rgba(40, 34, 60, 0.30);
+}
+
+/* ── 原生 select / option 浅色主题 ── */
+[data-theme="light"] select {
+    background-color: rgba(240, 235, 248, 0.96) !important;
+    color: rgba(40, 34, 60, 0.90) !important;
+    border-color: rgba(155, 130, 185, 0.25) !important;
+}
+[data-theme="light"] select option {
+    background-color: #f0ecf5 !important;
+    color: rgba(40, 34, 60, 0.90) !important;
+}
+
+/* ── 主题自适应 select（用于替换硬编码 bg-[#0A0F1E]） ── */
+.select-themed {
+    background-color: #0A0F1E;
+    color: rgba(255, 255, 255, 0.88);
+}
+[data-theme="light"] .select-themed {
+    background-color: rgba(235, 230, 245, 0.95) !important;
+    color: rgba(40, 34, 60, 0.90) !important;
+    border-color: rgba(155, 130, 185, 0.25) !important;
+}
+[data-theme="light"] .select-themed option {
+    background-color: #f0ecf5 !important;
+    color: rgba(40, 34, 60, 0.90) !important;
+}
