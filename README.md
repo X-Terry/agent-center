@@ -109,3 +109,14 @@ CREATE DATABASE agent_center CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 | 生产（Docker） | `:19000` | Nginx，前端 + API 反代 |
 | 开发-前端 | `:3000` | Vite dev server |
 | 开发-后端 | `:3001` | NestJS dev server |
+
+---
+## ☕ 打赏支持
+
+如果这个项目对你有帮助，欢迎请作者喝杯咖啡，你的支持是持续开源的最大动力！
+
+<p align="center">
+  <img src="docs/donate.png" alt="打赏二维码" width="260" />
+  <br/>
+  <sub>微信扫码打赏 · A 软件开发-码农·安稳</sub>
+</p>
